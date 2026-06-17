@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>My First Page</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #2c7a7b;
+        }
+        button {
+            background-color: #2c7a7b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>ユーザー一覧</h1>
+    <button onclick="loadUsers()">ユーザーを取得</button>
+    <ul id="user-list"></ul>
+
+    <script>
+        function loadUsers() {
+            fetch("https://44.193.195.23/api/users")
+                .then(response => response.json())
+                .then(data => {
+                    const list = document.getElementById("user-list");
+                    list.innerHTML = "";
+                    data.forEach(user => {
+                        const item = document.createElement("li");
+                        item.textContent = user.name;
+                        list.appendChild(item);
+                    });
+                });
+        }
+    </script>
+</body>
+</html>
